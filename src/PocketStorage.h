@@ -24,7 +24,6 @@ struct PendingDeposit
 // Per-player transient state stored via DataMap
 struct PocketPlayerData : public DataMap::Base
 {
-    bool autoStoreEnabled = true;
     bool isMaterializing = false; // true while materializing items (suppress auto-deposit)
     std::set<uint32> materializedItems; // item GUIDs currently materialized for crafting
     std::vector<PendingDeposit> pendingDeposits; // deferred auto-deposits

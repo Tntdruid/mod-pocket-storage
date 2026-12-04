@@ -189,7 +189,7 @@ public:
             return;
 
         PocketPlayerData* data = GetPocketData(player);
-        if (!data || !data->autoStoreEnabled)
+        if (!data)
             return;
 
         // Switched off for the account from the addon's rules window
@@ -499,7 +499,6 @@ public:
         data->isMaterializing = false;
         data->pendingCrafts = 0;
         data->pendingSpellId = 0;
-        data->autoStoreEnabled = true;
     }
 };
 
@@ -678,10 +677,6 @@ public:
             sPocketStorageMgr->BroadcastItemCount(storageId, entry);
             ++depositedCount;
         }
-
-        PocketPlayerData* data = GetPocketData(player);
-        if (data)
-            data->autoStoreEnabled = true;
 
         handler->PSendSysMessage("Pocket Storage: Deposited {} item stacks.", depositedCount);
 
@@ -1399,8 +1394,9 @@ public:
 
         if (data)
         {
+            // The reagents are tracked in materializedItems, so they are not stored again
+            // without switching auto-store off (which stuck when the craft failed or was interrupted)
             data->isMaterializing = false;
-            data->autoStoreEnabled = false; // prevent re-deposit of withdrawn reagents
             data->pendingCrafts = craftCount;  // OnSpellCast will decrement and re-cast
             data->pendingSpellId = spellId;
         }

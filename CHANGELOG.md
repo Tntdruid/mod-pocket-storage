@@ -7,6 +7,11 @@ Releases from 1.0.0 on follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-04
+
+### Fixed
+- Auto-store on loot no longer stops after crafting with `.ps craft` (the addon's Create button when reagents come from the vault). It stayed off when the craft failed, was interrupted or used only reagents from your bags, until the next `/ps deposit`. Only the reagents taken out for the craft stay in your bags now.
+
 ## [2.3.0] - 2026-12-04
 
 ### Added
@@ -102,7 +107,8 @@ Releases from 1.0.0 on follow [Semantic Versioning](https://semver.org/spec/v2.0
 - Item materialization logic.
 - The "Missing Reagent" error message is no longer shown in the UI.
 
-[Unreleased]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.1.0...v2.1.1
