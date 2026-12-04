@@ -479,6 +479,66 @@ for _, tooltip in ipairs({ GameTooltip, ItemRefTooltip }) do
 end
 
 -- ============================================================================
+-- Locks — take a required key out of the vault when a lock asks for it
+-- ============================================================================
+
+-- The client shows LOCKED_WITH_ITEM ("Requires %s") for a lock that needs an item, both on
+-- the object's tooltip and as the error when you try to open it without the item
+local function FormatToPattern(format)
+    local pattern = format:gsub("([%(%)%.%+%-%*%?%[%]%^%$])", "%%%1")
+    pattern = pattern:gsub("%%s", "(.+)")
+    return "^" .. pattern .. "$"
+end
+
+local LOCK_ITEM_PATTERN = FormatToPattern(LOCKED_WITH_ITEM or "Requires %s")
+local KEY_REQUEST_COOLDOWN = 5 -- seconds before asking for the same key again
+local lastKeyRequest = {}
+
+local function FindVaultEntryByName(name)
+    for entry, count in pairs(PocketStorage.items) do
+        if count > 0 and GetItemInfo(entry) == name then
+            return entry
+        end
+    end
+end
+
+-- Withdraws one of the named item when the vault has it and the bags (keyring included) do not
+local function TakeRequiredItem(text, fromError)
+    local name = text and text:match(LOCK_ITEM_PATTERN)
+    if not name then return end
+
+    local entry = FindVaultEntryByName(name)
+    if not entry or GetItemCount(entry) > 0 then return end
+
+    local now = GetTime()
+    if lastKeyRequest[entry] and now - lastKeyRequest[entry] < KEY_REQUEST_COOLDOWN then return end
+    lastKeyRequest[entry] = now
+
+    PocketStorage:Withdraw(entry, 1)
+    if fromError then
+        DEFAULT_CHAT_FRAME:AddMessage("|cff00ccffPocket Storage: took " .. name .. " out of storage, try again.|r")
+    end
+end
+
+-- Hovering a locked object fetches the key before you click, so one click is enough
+GameTooltip:HookScript("OnShow", function(tooltip)
+    if tooltip:GetItem() or tooltip:GetUnit() then return end
+
+    local tooltipName = tooltip:GetName()
+    for i = 1, tooltip:NumLines() do
+        local left = _G[tooltipName .. "TextLeft" .. i]
+        TakeRequiredItem(left and left:GetText(), false)
+    end
+end)
+
+-- Fallback when the tooltip did not show the requirement: the error message does
+local lockFrame = CreateFrame("Frame")
+lockFrame:RegisterEvent("UI_ERROR_MESSAGE")
+lockFrame:SetScript("OnEvent", function(self, event, message)
+    TakeRequiredItem(message, true)
+end)
+
+-- ============================================================================
 -- Slash Commands
 -- ============================================================================
 

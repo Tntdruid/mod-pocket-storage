@@ -7,6 +7,14 @@ Releases from 1.0.0 on follow [Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-04
+
+### Added
+- Keys come out of the vault when a lock needs them. Hovering or clicking a locked object that asks for an item you only have in the vault, such as a Relic Coffer and its Relic Coffer Key, withdraws one. It works for every lock that names an item; put the key on the Store list to keep the rest in the vault. Update the addon to get it.
+
+### Fixed
+- Withdrawing from the vault no longer turns off auto-store on loot until the next deposit or craft. Only the withdrawn items stay in your bags.
+
 ## [2.2.0] - 2026-11-23
 
 ### Added
@@ -94,7 +102,8 @@ Releases from 1.0.0 on follow [Semantic Versioning](https://semver.org/spec/v2.0
 - Item materialization logic.
 - The "Missing Reagent" error message is no longer shown in the UI.
 
-[Unreleased]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/Tntdruid/mod-pocket-storage/compare/v2.0.0...v2.1.0

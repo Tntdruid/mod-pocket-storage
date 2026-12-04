@@ -581,11 +581,11 @@ public:
             return true;
         }
 
-        // Disable auto-store BEFORE creating items, otherwise OnPlayerStoreNewItem
-        // will immediately re-deposit them back into the vault
+        // Mark the items as materializing while they are created, otherwise OnPlayerStoreNewItem
+        // would put them straight back. Only these items are skipped; later loot is stored as usual.
         PocketPlayerData* data = GetPocketData(player);
         if (data)
-            data->autoStoreEnabled = false;
+            data->isMaterializing = true;
 
         // Add items to player in stacks respecting max stack size
         uint32 remaining = count;
@@ -612,6 +612,9 @@ public:
             }
             remaining -= stackSize;
         }
+
+        if (data)
+            data->isMaterializing = false;
 
         uint32 withdrawn = count - remaining;
         if (withdrawn > 0)
